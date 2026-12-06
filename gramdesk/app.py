@@ -1406,13 +1406,13 @@ def _socket_name() -> str:
 SOCKET_NAME = _socket_name()
 
 
-def _forward_to_running(args: list[str]) -> bool:
+def _forward_to_running(args: list[str], timeout: int = 300) -> bool:
     """Se já existe uma janela aberta, entrega o link para ela e encerra esta."""
     from PyQt6.QtNetwork import QLocalSocket
 
     sock = QLocalSocket()
     sock.connectToServer(SOCKET_NAME)
-    if not sock.waitForConnected(300):
+    if not sock.waitForConnected(timeout):
         return False
     req = _research_args(args)
     if req:
@@ -1424,6 +1424,28 @@ def _forward_to_running(args: list[str]) -> bool:
     sock.waitForBytesWritten(500)
     sock.disconnectFromServer()
     return True
+
+
+def _single_instance_lock(args: list[str]):
+    """Trava de instância única. Devolve a trava, ou None se outra instância já roda.
+
+    O socket sozinho não basta: duas aberturas simultâneas, ou uma instância ocupada que
+    não aceita a conexão a tempo, deixariam subir uma segunda janela sobre os mesmos perfis.
+    A trava fica em DATA_DIR (compartilhado entre instâncias, inclusive no Flatpak) e o
+    QLockFile a considera abandonada quando o processo dono não existe mais.
+    """
+    from PyQt6.QtCore import QLockFile
+
+    lock = QLockFile(str(config.private_dir(config.DATA_DIR) / "gramdesk.lock"))
+    lock.setStaleLockTime(0)  # abandonada só se o processo dono morreu
+    deadline = time.monotonic() + 15
+    while time.monotonic() < deadline:
+        if lock.tryLock(200):
+            return lock
+        # Outra instância roda ou está subindo: entrega o pedido assim que ela ouvir.
+        if _forward_to_running(args, 1000):
+            return None
+    return None
 
 
 def _research_args(args: list[str]) -> dict | None:
@@ -1636,6 +1658,9 @@ def main():
         sys.exit(_selftest(app))
     if _forward_to_running(sys.argv[1:]):
         return
+    lock = _single_instance_lock(sys.argv[1:])
+    if lock is None:
+        return
     if _research_args(sys.argv[1:]):
         # Coleta nunca abre o app sozinha: precisa da janela aberta e da conta logada.
         print("Abra o Gramdesk e entre na conta antes de pesquisar.", file=sys.stderr)
@@ -1645,6 +1670,7 @@ def main():
     app.setWindowIcon(_app_icon())
     config.purge_pending(cfg)
     win = MainWindow(cfg)
+    win._instance_lock = lock
     win._site_scheme_at_start = win._site_scheme()
     win._server = _listen(win)
     first_link = next((security.parse_instagram_input(a) for a in sys.argv[1:] if security.parse_instagram_input(a)), None)
