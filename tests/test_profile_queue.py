@@ -1,8 +1,8 @@
 import json
 import os
 
-from gramdesk import profile_queue as pq
-from gramdesk.profile_queue import ProfileQueue
+from multiprisma import profile_queue as pq
+from multiprisma.profile_queue import ProfileQueue
 
 GRID = [
     {"code": "AAA111aaa", "url": "https://www.instagram.com/p/AAA111aaa/", "kind": "image"},

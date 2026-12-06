@@ -9,7 +9,7 @@ from importlib import resources
 
 import pytest
 
-from gramdesk import browse, security
+from multiprisma import browse, security
 
 CODE = "DeZh22nx-HI"
 CDN = "https://instagram.fssa17-1.fna.fbcdn.net"
@@ -109,7 +109,7 @@ const b = window['__gd_test'];
 def run_page(tmp_path, html: str, path: str = f"/reel/{CODE}/", start: bool = False) -> dict:
     if not shutil.which("node"):
         pytest.skip("node ausente")
-    src = resources.files("gramdesk").joinpath("inject.js").read_text(encoding="utf-8")
+    src = resources.files("multiprisma").joinpath("inject.js").read_text(encoding="utf-8")
     src = (src.replace("__GD_KEY__", "__gd_test").replace("__GD_GHOST__", "false")
            .replace("__GD_TOKEN__", "t" * 32).replace("__GD_BUTTONS__", "false"))
     p = _Scripts()

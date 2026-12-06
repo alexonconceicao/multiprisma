@@ -4,11 +4,11 @@ import pytest
 
 pytest.importorskip("PyQt6.QtWidgets")
 
-from gramdesk import gallery  # noqa: E402
+from multiprisma import gallery  # noqa: E402
 
 
 def test_scan_ignores_symlinks_and_other_types(tmp_path):
-    root = tmp_path / "Gramdesk"
+    root = tmp_path / "Multiprisma"
     acc = root / "Pessoal"
     (acc / ".thumbs").mkdir(parents=True)
     (acc / "a_post_X.jpg").write_bytes(b"x")
@@ -33,7 +33,7 @@ def test_scan_missing_root(tmp_path):
 
 
 def test_research_username_parsing():
-    from gramdesk import research
+    from multiprisma import research
 
     assert research.clean_username("@profa.ana") == "profa.ana"
     assert research.clean_username("https://www.instagram.com/profa.ana/") == "profa.ana"
@@ -44,7 +44,7 @@ def test_research_username_parsing():
 
 
 def test_research_cli_args():
-    from gramdesk import app
+    from multiprisma import app
 
     r = app._research_args(["--research", "nasa", "--rid", "ab" * 8, "--posts", "30", "--no-comments", "--videos"])
     assert r["username"] == "nasa" and r["rid"] == "ab" * 8
@@ -53,7 +53,7 @@ def test_research_cli_args():
 
 
 def test_scan_includes_profile_subfolders_from_browse(tmp_path):
-    root = tmp_path / "Gramdesk"
+    root = tmp_path / "Multiprisma"
     sub = root / "Pessoal" / "profa.ana"
     sub.mkdir(parents=True)
     (sub / "profa.ana_AAA111aaa.jpg").write_bytes(b"x")

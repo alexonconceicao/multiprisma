@@ -1,4 +1,4 @@
-from gramdesk import follows_report
+from multiprisma import follows_report
 
 ROWS = [{"pk": "1", "u": "ana", "n": "Ana, a", "v": True, "p": False, "a": False, "count": None, "ghost": 0,
          "ghost_level": "", "keep": False}]

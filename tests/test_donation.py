@@ -1,6 +1,6 @@
 import json
 
-from gramdesk import donation
+from multiprisma import donation
 
 
 def test_disabled_without_build_info():

@@ -1,4 +1,4 @@
-"""CLI gramdesk-browse: uma ação por chamada, nunca abre o app, códigos de saída (socket falso, sem rede)."""
+"""CLI multiprisma-browse: uma ação por chamada, nunca abre o app, códigos de saída (socket falso, sem rede)."""
 
 import importlib.util
 import json
@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(not hasattr(socket, "AF_UNIX") or os.name == "nt
 
 @pytest.fixture
 def cli(monkeypatch, tmp_path):
-    spec = importlib.util.spec_from_file_location("gd_browse", ROOT / "tools" / "gramdesk_browse.py")
+    spec = importlib.util.spec_from_file_location("gd_browse", ROOT / "tools" / "multiprisma_browse.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     import subprocess
@@ -25,7 +25,7 @@ def cli(monkeypatch, tmp_path):
 
     monkeypatch.setattr(subprocess, "Popen", forbidden)
     monkeypatch.setattr(subprocess, "run", forbidden)
-    monkeypatch.setenv("GRAMDESK_SOCKET", str(tmp_path / "gd.sock"))
+    monkeypatch.setenv("MULTIPRISMA_SOCKET", str(tmp_path / "gd.sock"))
     return mod
 
 
@@ -82,7 +82,7 @@ def _run(cli, argv):
 
 def test_app_closed_exits_3_without_opening(cli, capsys):
     assert _run(cli, ["inspect", "https://www.instagram.com/p/AAA111aaa/"]) == 3
-    assert "Abra o Gramdesk e entre na conta" in capsys.readouterr().err
+    assert "Abra o Multiprisma e entre na conta" in capsys.readouterr().err
 
 
 def test_not_logged_in_exits_3_and_sends_nothing(cli, tmp_path, capsys):
@@ -181,7 +181,7 @@ def test_app_side_codes_are_forwarded(cli, tmp_path, capsys):
                                                    "blocked": "rate-limit"})
     try:
         assert _run(cli, ["inspect", "https://www.instagram.com/p/AAA111aaa/"]) == 4
-        app.reply = {"ok": False, "code": 7, "message": "Navegação recusada na janela do Gramdesk."}
+        app.reply = {"ok": False, "code": 7, "message": "Navegação recusada na janela do Multiprisma."}
         assert _run(cli, ["open", "@profa.ana"]) == 7
         app.reply = {"ok": False, "code": 99, "message": "estranho"}
         assert _run(cli, ["open", "@profa.ana"]) == 1
@@ -191,7 +191,7 @@ def test_app_side_codes_are_forwarded(cli, tmp_path, capsys):
 
 
 def test_download_index_and_out_copy(cli, tmp_path, capsys):
-    src = tmp_path / "Gramdesk" / "Pessoal" / "profa.ana"
+    src = tmp_path / "Multiprisma" / "Pessoal" / "profa.ana"
     src.mkdir(parents=True)
     f = src / "profa.ana_AAA111aaa_02.jpg"
     f.write_bytes(b"jpeg")
@@ -224,7 +224,7 @@ def test_status_subcommand(cli, tmp_path, capsys):
 
 def test_no_batch_loop_in_cli():
     """Cada subcomando faz uma ação: o CLI envia no máximo um pedido 'B ' por execução."""
-    src = (ROOT / "tools" / "gramdesk_browse.py").read_text(encoding="utf-8")
+    src = (ROOT / "tools" / "multiprisma_browse.py").read_text(encoding="utf-8")
     assert src.count('talk(b"B "') == 1
     body = src[src.index("def request("):src.index("def out_json(")]
     assert "for " not in body and "while " not in body

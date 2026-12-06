@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.alexonconceicao.Multiprisma</id>
+  <name>Multiprisma</name>
+  <summary>All your Instagram accounts in one lightweight, private window</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.alexonconceicao">
+    <name>alexonconceicao</name>
+  </developer>
+  <description>
+    <p>Multiprisma (formerly Gramdesk) keeps all your Instagram accounts open side by side,
+    each one in its own isolated browser profile, so you switch with a click instead of logging out and in.
+    Only the open account uses memory; the others hibernate.</p>
+    <ul>
+      <li>Isolated multi-account sessions with per-account color, zoom and shortcuts (Ctrl+1..9)</li>
+      <li>Ghost mode: watch stories without marking them as seen</li>
+      <li>Download photos, videos, reels, carousels and stories at full resolution</li>
+      <li>Follower dashboard: who does not follow back, who unfollowed you, history and CSV export</li>
+      <li>Password lock, light and dark themes, tray icon</li>
+      <li>No servers, no telemetry: it only talks to Instagram itself</li>
+    </ul>
+    <p>Independent project, not affiliated with Meta or Instagram. It runs the official Instagram Web inside Qt WebEngine.</p>
+  </description>
+  <keywords>
+    <keyword>instagram</keyword>
+    <keyword>multi-account</keyword>
+    <keyword>stories</keyword>
+    <keyword>downloader</keyword>
+    <keyword>social media</keyword>
+    <keyword>privacy</keyword>
+  </keywords>
+  <url type="bugtracker">https://github.com/alexonconceicao/multiprisma/issues</url>
+  <provides>
+    <id>io.github.alexonconceicao.Gramdesk.desktop</id>
+  </provides>
+  <url type="homepage">https://github.com/alexonconceicao/multiprisma</url>
+  <launchable type="desktop-id">io.github.alexonconceicao.Multiprisma.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.14.0" date="2026-12-06"/>
+    <release version="0.13.4" date="2026-11-14"/>
+    <release version="0.13.3" date="2026-10-25"/>
+    <release version="0.13.2" date="2026-10-25"/>
+    <release version="0.13.1" date="2026-10-25"/>
+    <release version="0.13.0" date="2026-10-25"/>
+    <release version="0.12.4" date="2026-10-25"/>
+    <release version="0.12.3" date="2026-10-25"/>
+    <release version="0.12.2" date="2026-10-25"/>
+    <release version="0.12.1" date="2026-10-25"/>
+    <release version="0.12.0" date="2026-10-24"/>
+    <release version="0.11.0" date="2026-10-24"/>
+    <release version="0.10.1" date="2026-10-24"/>
+    <release version="0.10.0" date="2026-10-24"/>
+    <release version="0.9.4" date="2026-10-23"/>
+    <release version="0.9.3" date="2026-10-22"/>
+    <release version="0.9.2" date="2026-10-22"/>
+    <release version="0.9.1" date="2026-10-21"/>
+    <release version="0.9.0" date="2026-10-21"/>
+    <release version="0.8.0" date="2026-10-20"/>
+    <release version="0.7.1" date="2026-10-20"/>
+    <release version="0.7.0" date="2026-10-20"/>
+    <release version="0.6.0" date="2026-10-20"/>
+    <release version="0.5.1" date="2026-10-19"/>
+    <release version="0.5.0" date="2026-10-19"/>
+    <release version="0.4.0" date="2026-10-19"/>
+    <release version="0.3.0" date="2026-10-19"/>
+    <release version="0.2.0" date="2026-10-19"/>
+    <release version="0.1.0" date="2026-10-19"/>
+  </releases>
+</component>

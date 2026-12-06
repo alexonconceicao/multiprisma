@@ -1,7 +1,7 @@
 import json
 import time
 
-from gramdesk import research_cache as rc
+from multiprisma import research_cache as rc
 
 NOW = time.time()
 OPTS = {"posts": 30, "comments": True, "commentPosts": 2, "highlights": True}

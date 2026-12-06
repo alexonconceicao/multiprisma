@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "gramdesk"
-version = "0.13.4"
-description = "Cliente desktop leve, privado e multi-conta para o Instagram"
+name = "multiprisma"
+version = "0.14.0"
+description = "Todas as suas contas do Instagram numa janela só: cliente desktop leve, privado e multi-conta"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -15,10 +15,10 @@ dependencies = ["PyQt6>=6.6", "PyQt6-WebEngine>=6.6"]
 test = ["pytest"]
 
 [project.scripts]
-gramdesk = "gramdesk.app:main"
+multiprisma = "multiprisma.app:main"
 
 [tool.setuptools]
-packages = ["gramdesk"]
+packages = ["multiprisma"]
 
 [tool.setuptools.package-data]
-gramdesk = ["*.js", "*.svg"]
+multiprisma = ["*.js", "*.svg"]

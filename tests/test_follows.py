@@ -6,8 +6,8 @@ import sys
 
 import pytest
 
-from gramdesk import follows
-from gramdesk.ratelimit import UNFOLLOW_HARD_CAP, Limits, RateState
+from multiprisma import follows
+from multiprisma.ratelimit import UNFOLLOW_HARD_CAP, Limits, RateState
 
 NOW = 1_790_000_000.0
 
@@ -281,7 +281,7 @@ def test_retry_errors_puts_them_back(st):
 
 def test_countdown_format():
     pytest.importorskip("PyQt6.QtCore")
-    from gramdesk.follows_qt import FollowsController as C
+    from multiprisma.follows_qt import FollowsController as C
 
     assert C.countdown(0) == "0:00" and C.countdown(5.6) == "0:06" and C.countdown(59) == "0:59"
     assert C.countdown(60) == "1:00" and C.countdown(599) == "9:59" and C.countdown(3600) == "1:00:00"

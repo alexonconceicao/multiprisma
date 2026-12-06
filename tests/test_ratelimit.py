@@ -5,8 +5,8 @@ import time
 
 import pytest
 
-from gramdesk import ratelimit
-from gramdesk.ratelimit import Limits, Pacer, RateState, ResearchLog
+from multiprisma import ratelimit
+from multiprisma.ratelimit import Limits, Pacer, RateState, ResearchLog
 
 NOW = time.mktime((2026, 10, 20, 14, 0, 0, 0, 0, -1))
 
@@ -174,7 +174,7 @@ def test_log_has_no_sensitive_data(tmp_path):
 
 def test_rotacao_do_cookie_de_sessao_mantem_login():
     """Instagram adiciona o sessionid novo antes de remover o antigo: continua logado."""
-    from gramdesk.session_cookies import track_session
+    from multiprisma.session_cookies import track_session
 
     s: set = set()
     assert track_session(s, b"sessionid", ".instagram.com", "/", b"velho", True)
@@ -187,7 +187,7 @@ def test_rotacao_do_cookie_de_sessao_mantem_login():
 
 
 def test_link_externo_do_instagram_abre_fora():
-    from gramdesk.security import unwrap_link_shim
+    from multiprisma.security import unwrap_link_shim
 
     assert unwrap_link_shim("https://l.instagram.com/?u=https%3A%2F%2Fwa.me%2F5571999&e=AT0") == "https://wa.me/5571999"
     assert unwrap_link_shim("https://www.instagram.com/perfil/") is None
@@ -196,7 +196,7 @@ def test_link_externo_do_instagram_abre_fora():
 
 # ---------------------------------------------------------------- desacelerar em vez de parar
 def test_soft_backoff_grows_then_gives_up():
-    from gramdesk.ratelimit import SOFT_BACKOFF, soft_backoff
+    from multiprisma.ratelimit import SOFT_BACKOFF, soft_backoff
 
     rng = random.Random(1)
     waits = [soft_backoff(n, rng) for n in range(1, len(SOFT_BACKOFF) + 1)]

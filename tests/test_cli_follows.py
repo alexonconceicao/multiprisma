@@ -1,4 +1,4 @@
-"""CLI gramdesk-follows: nunca abre o app, nunca remove ninguém, repassa códigos de saída (socket falso)."""
+"""CLI multiprisma-follows: nunca abre o app, nunca remove ninguém, repassa códigos de saída (socket falso)."""
 
 import importlib.util
 import json
@@ -18,7 +18,7 @@ STATUS = {"proto": 1, "locked": False, "follows": {"proto": 1, "busy": False},
 
 @pytest.fixture
 def cli(monkeypatch, tmp_path):
-    spec = importlib.util.spec_from_file_location("gd_follows", ROOT / "tools" / "gramdesk_follows.py")
+    spec = importlib.util.spec_from_file_location("gd_follows", ROOT / "tools" / "multiprisma_follows.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     import subprocess
@@ -28,7 +28,7 @@ def cli(monkeypatch, tmp_path):
 
     monkeypatch.setattr(subprocess, "Popen", forbidden)
     monkeypatch.setattr(subprocess, "run", forbidden)
-    monkeypatch.setenv("GRAMDESK_SOCKET", str(tmp_path / "gd.sock"))
+    monkeypatch.setenv("MULTIPRISMA_SOCKET", str(tmp_path / "gd.sock"))
     return mod
 
 
@@ -62,7 +62,7 @@ class FakeApp:
 def test_app_closed_exits_3(cli, capsys):
     with pytest.raises(SystemExit) as e:
         cli.main(["check"])
-    assert e.value.code == 3 and "Abra o Gramdesk" in capsys.readouterr().err
+    assert e.value.code == 3 and "Abra o Multiprisma" in capsys.readouterr().err
 
 
 def test_locked_or_old_app_never_sends_request(cli, tmp_path):
@@ -97,6 +97,6 @@ def test_list_prints_unfollowers(cli, tmp_path, capsys):
 
 
 def test_cli_has_no_unfollow_command():
-    src = (ROOT / "tools" / "gramdesk_follows.py").read_text(encoding="utf-8")
+    src = (ROOT / "tools" / "multiprisma_follows.py").read_text(encoding="utf-8")
     body = src.split('"""', 2)[2]
     assert '"unfollow"' not in body and "destroy" not in body

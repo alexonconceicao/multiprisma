@@ -1,6 +1,6 @@
 import pytest
 
-from gramdesk import security as s
+from multiprisma import security as s
 
 
 @pytest.mark.parametrize(

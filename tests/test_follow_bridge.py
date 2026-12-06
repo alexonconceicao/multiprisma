@@ -50,7 +50,7 @@ PAGE_HTML = '{"www_claim":"hmac.AAA","rollout_hash":"1011","ASBD_ID":"129477"}'
 def run(tmp_path, op, arg, status=200, body="{}", cookie=COOKIE, html=PAGE_HTML):
     if not shutil.which("node"):
         pytest.skip("node ausente")
-    src = resources.files("gramdesk").joinpath("inject.js").read_text(encoding="utf-8")
+    src = resources.files("multiprisma").joinpath("inject.js").read_text(encoding="utf-8")
     src = (src.replace("__GD_KEY__", "__gd_test").replace("__GD_GHOST__", "false")
            .replace("__GD_TOKEN__", "t" * 32).replace("__GD_BUTTONS__", "false"))
     (tmp_path / "inject.js").write_text(src, encoding="utf-8")
@@ -197,7 +197,7 @@ const b = window['__gd_test'];
 def run_ui(tmp_path, op, arg, path="/thy_garcia11/", state="following"):
     if not shutil.which("node"):
         pytest.skip("node ausente")
-    src = resources.files("gramdesk").joinpath("inject.js").read_text(encoding="utf-8")
+    src = resources.files("multiprisma").joinpath("inject.js").read_text(encoding="utf-8")
     src = (src.replace("__GD_KEY__", "__gd_test").replace("__GD_GHOST__", "false")
            .replace("__GD_TOKEN__", "t" * 32).replace("__GD_BUTTONS__", "false"))
     (tmp_path / "inject.js").write_text(src, encoding="utf-8")
@@ -248,7 +248,7 @@ globalThis.fetch = async (url, init) => {
 def run_gql(tmp_path, arg, responses, require=None, html=""):
     if not shutil.which("node"):
         pytest.skip("node ausente")
-    src = resources.files("gramdesk").joinpath("inject.js").read_text(encoding="utf-8")
+    src = resources.files("multiprisma").joinpath("inject.js").read_text(encoding="utf-8")
     src = (src.replace("__GD_KEY__", "__gd_test").replace("__GD_GHOST__", "false")
            .replace("__GD_TOKEN__", "t" * 32).replace("__GD_BUTTONS__", "false"))
     (tmp_path / "inject.js").write_text(src, encoding="utf-8")

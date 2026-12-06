@@ -1,4 +1,4 @@
-"""CLI gramdesk-research: nunca abre o app, respeita resfriamento e cota (sem rede)."""
+"""CLI multiprisma-research: nunca abre o app, respeita resfriamento e cota (sem rede)."""
 
 import importlib.util
 import json
@@ -17,7 +17,7 @@ pytestmark = pytest.mark.skipif(not hasattr(socket, "AF_UNIX") or os.name == "nt
 
 @pytest.fixture
 def cli(monkeypatch, tmp_path):
-    spec = importlib.util.spec_from_file_location("gd_cli", ROOT / "tools" / "gramdesk_research.py")
+    spec = importlib.util.spec_from_file_location("gd_cli", ROOT / "tools" / "multiprisma_research.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
 
@@ -27,7 +27,7 @@ def cli(monkeypatch, tmp_path):
     monkeypatch.setattr(mod.subprocess, "Popen", forbidden)
     monkeypatch.setattr(mod.subprocess, "run", forbidden)
     monkeypatch.setattr(mod, "research_root", lambda: tmp_path / "Pesquisas")
-    monkeypatch.setenv("GRAMDESK_SOCKET", str(tmp_path / "gd.sock"))
+    monkeypatch.setenv("MULTIPRISMA_SOCKET", str(tmp_path / "gd.sock"))
     return mod
 
 
@@ -66,7 +66,7 @@ def _status(logged=True, rate=None, running=False, locked=False):
 
 
 def _main(cli, monkeypatch, argv):
-    monkeypatch.setattr(sys, "argv", ["gramdesk-research", *argv])
+    monkeypatch.setattr(sys, "argv", ["multiprisma-research", *argv])
     with pytest.raises(SystemExit) as e:
         cli.main()
     return e.value.code
@@ -75,7 +75,7 @@ def _main(cli, monkeypatch, argv):
 def test_app_closed_never_opens_app(cli, monkeypatch, capsys):
     code = _main(cli, monkeypatch, ["@perfil", "--no-analyze"])
     assert code == 3
-    assert "Abra o Gramdesk e entre na conta antes de pesquisar" in capsys.readouterr().err
+    assert "Abra o Multiprisma e entre na conta antes de pesquisar" in capsys.readouterr().err
 
 
 def test_not_logged_in_refuses(cli, monkeypatch, tmp_path, capsys):
@@ -152,7 +152,7 @@ def test_status_option(cli, monkeypatch, tmp_path, capsys):
 
 
 def test_status_offline_reads_state_file(cli, monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("GRAMDESK_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("MULTIPRISMA_HOME", str(tmp_path / "home"))
     (tmp_path / "home" / "data").mkdir(parents=True)
     (tmp_path / "home" / "config").mkdir(parents=True)
     (tmp_path / "home" / "data" / "ratelimit.json").write_text(json.dumps(
@@ -161,12 +161,12 @@ def test_status_offline_reads_state_file(cli, monkeypatch, tmp_path, capsys):
     (tmp_path / "home" / "config" / "config.json").write_text(json.dumps({"accounts": [{"id": "a1", "name": "Pessoal"}]}))
     assert _main(cli, monkeypatch, ["--status"]) == 3
     out = capsys.readouterr().out
-    assert "Gramdesk fechado" in out and "Pessoal: hoje 1 pesquisas, 12 itens · resfriamento até" in out
+    assert "Multiprisma fechado" in out and "Pessoal: hoje 1 pesquisas, 12 itens · resfriamento até" in out
 
 
 def test_app_refuses_research_flag_without_window():
-    """`gramdesk --research` sem janela aberta não pode abrir o app (checagem estática do main)."""
-    src = (ROOT / "gramdesk" / "app.py").read_text(encoding="utf-8")
+    """`multiprisma --research` sem janela aberta não pode abrir o app (checagem estática do main)."""
+    src = (ROOT / "multiprisma" / "app.py").read_text(encoding="utf-8")
     body = src[src.index("def main():"):]
     fwd = body.index("_forward_to_running(sys.argv[1:])")
     refuse = body.index("if _research_args(sys.argv[1:]):")

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Multiprisma
+GenericName=Instagram Client
+GenericName[pt_BR]=Cliente do Instagram
+Comment=All your Instagram accounts in one lightweight, private window
+Comment[pt_BR]=Todas as suas contas do Instagram numa janela só, leve e privada
+Exec=multiprisma %u
+Icon=io.github.alexonconceicao.Multiprisma
+Terminal=false
+Categories=Network;InstantMessaging;Qt;
+Keywords=instagram;stories;social;multi-account;multiconta;gramdesk;download;
+StartupWMClass=io.github.alexonconceicao.Multiprisma

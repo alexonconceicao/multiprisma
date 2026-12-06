@@ -1,8 +1,29 @@
-# Gramdesk
+<p align="center"><img src="docs/banner.png" alt="Multiprisma" width="100%"></p>
 
-Cliente desktop leve para o Instagram no Linux e no Windows, no estilo do ZapZap, com motor Chromium (Qt WebEngine): várias contas lado a lado, cada uma isolada, sem telemetria e com ferramentas de privacidade e download.
+# Multiprisma
 
-> Projeto independente, sem vínculo com a Meta ou o Instagram. Usa o Instagram Web oficial dentro de um navegador embutido (Qt WebEngine); não usa API privada nem pede sua senha fora da página do próprio Instagram.
+**Todas as suas contas do Instagram numa janela só.** Cliente desktop leve e privado para Linux e Windows: cada conta isolada no seu próprio perfil, troca com um clique, stories sem marcar visto, download de qualquer mídia em resolução máxima e um painel de seguidores que mostra quem não segue de volta. Sem servidor, sem telemetria, sem senha fora da página oficial.
+
+*All your Instagram accounts in one window. A lightweight, private desktop client for Linux and Windows with isolated multi-account sessions, ghost mode for stories, full-resolution downloads and a follower dashboard. No servers, no telemetry.*
+
+> Antes se chamava **Gramdesk** (até a 0.13.x). Projeto independente, sem vínculo com a Meta ou o Instagram. Usa o Instagram Web oficial dentro de um navegador embutido (Qt WebEngine); não usa API privada nem pede sua senha fora da página do próprio Instagram.
+
+### Para quem é
+
+- **Social media e agências**: vários clientes abertos ao mesmo tempo, sem sair e entrar de conta, sem misturar sessões.
+- **Criadores**: conta pessoal, profissional e reserva lado a lado, com download dos próprios posts e reels.
+- **Quem preza privacidade**: modo fantasma nos stories, bloqueio por senha, nada sai do seu computador além do próprio Instagram.
+
+### Por que Multiprisma
+
+| | Multiprisma | Instagram no navegador |
+|---|---|---|
+| Várias contas logadas ao mesmo tempo | Sim, cada uma isolada | Uma por vez (ou uma janela anônima) |
+| Memória | Só a conta aberta consome | Cada aba pesa |
+| Ver stories sem marcar visto | Sim (`Ctrl+G`) | Não |
+| Baixar foto, vídeo, reels e stories | Botão em cada mídia | Não |
+| Quem não segue de volta, quem deixou de seguir | Painel com histórico | Não |
+| Telemetria | Nenhuma | Do navegador |
 
 ## Recursos
 
@@ -11,7 +32,7 @@ Cliente desktop leve para o Instagram no Linux e no Windows, no estilo do ZapZap
 - **Modo fantasma** (por conta, `Ctrl+G`): stories abertos não marcam visualização. O app descarta as requisições de "visto" do story (REST e GraphQL) antes de saírem.
 - **Botão de baixar em cada mídia**: no feed, perfil, reels e stories aparece um botão sobre cada foto e vídeo. No feed ele fica no canto superior direito, logo abaixo do menu "...", para não sumir quando o nome da conta aparece sobre a foto. Em carrossel, o botão baixa só o slide visível e o *Todas (N)* baixa o post inteiro. Some quando um pop-up do site cobre a mídia. Desligável em Preferências > Downloads.
 - **Download pelo cabeçalho** (`Ctrl+D` ou botão direito > *Baixar esta mídia*): foto, vídeo (com áudio), carrossel, reels e story atual, sempre na maior resolução disponível.
-- **Abrir link ou @perfil** (`Ctrl+K`): cole um link do Instagram ou um @perfil na barra do cabeçalho e ele abre na conta selecionada. Ao voltar para o app com um link do Instagram copiado, aparece o atalho *Abrir em <conta>*. `gramdesk <link>` entrega o link para a janela já aberta.
+- **Abrir link ou @perfil** (`Ctrl+K`): cole um link do Instagram ou um @perfil na barra do cabeçalho e ele abre na conta selecionada. Ao voltar para o app com um link do Instagram copiado, aparece o atalho *Abrir em <conta>*. `multiprisma <link>` entrega o link para a janela já aberta.
 - **Baixar todos os stories** do perfil ou destaque aberto (`Ctrl+Shift+D`).
 - **Bloqueio por senha** (`Ctrl+L`), com scrypt e atraso progressivo após erros.
 - **Temas**: Sistema, Claro ou Escuro, com 4 cores de destaque (Instagram, Violeta, Oceano, Esmeralda). O Instagram acompanha o tema do app.
@@ -23,7 +44,7 @@ Cliente desktop leve para o Instagram no Linux e no Windows, no estilo do ZapZap
 
 - **Meus downloads** (`Ctrl+J`, ícone de grade na barra lateral ou no cabeçalho): galeria com tudo que já foi baixado, filtro por conta, fotos/vídeos e busca. Visualizador com setas, player de vídeo embutido, copiar imagem, abrir no app padrão e mover para a lixeira. Vídeos ganham capa automática. Itens já baixados não são duplicados.
 
-Downloads ficam em `~/Downloads/Gramdesk/<conta>/`.
+Downloads ficam em `~/Downloads/Multiprisma/<conta>/`.
 
 ## Seguidores (`Ctrl+Shift+U`)
 
@@ -34,7 +55,7 @@ Downloads ficam em `~/Downloads/Gramdesk/<conta>/`.
 - **Famosos na hora**: conta verificada (selo que já vem na lista) é famosa. Opcional: *Refinar famosos* busca o número de seguidores de quem não tem selo, devagar, e usa o limite das Preferências (padrão 10 mil).
 - **Pontuação de conta fantasma (0 a 100)**: heurística local pelo @, nome e foto (sem requisição a mais), marca suspeito, provável inativo ou provável bot. Filtros: verificados, privados, sem foto, suspeitos.
 - **Remover seguidor (sem bloquear)**: na aba Fãs, o lote remove a pessoa da sua lista de seguidores, com o mesmo ritmo das remoções. Quem você removeu não aparece como "deixou de seguir".
-- **CSV e relatório**: CSV da aba atual e relatório HTML (números, gráfico, listas) em `Downloads/Gramdesk/Seguidores/`; PDF pelo Imprimir do navegador.
+- **CSV e relatório**: CSV da aba atual e relatório HTML (números, gráfico, listas) em `Downloads/Multiprisma/Seguidores/`; PDF pelo Imprimir do navegador.
 - **Exportação oficial da Meta**: importe o .zip ou a pasta de "Baixar suas informações" (HTML ou JSON). Mostra não seguidores, mútuos, fãs, pedidos pendentes e a diferença para a importação anterior, sem acessar o Instagram, e marca no lote quem ainda consta na checagem.
 - **Seleção para o lote**: caixa em cada perfil, em qualquer aba (comuns, famosos, sem contagem, deixaram de seguir). A seleção vale entre as abas e fica salva. A barra de baixo mostra quantos (e quantos famosos) estão marcados, com *Selecionar visíveis*, *Limpar seleção*, *Manter* e *Deixar de seguir*. O filtro age na hora.
 - **Manter (whitelist)**: aba própria; perfis mantidos nunca entram em lote, nem se estiverem selecionados.
@@ -45,13 +66,13 @@ Downloads ficam em `~/Downloads/Gramdesk/<conta>/`.
 - **Checagem diária**: com o app aberto, refaz a checagem uma vez por dia nas contas logadas que já tiveram uma checagem manual (desligável nas Preferências). Para agendar fora do app:
 
 ```bash
-ln -s "$PWD/tools/gramdesk_follows.py" ~/.local/bin/gramdesk-follows
-gramdesk-follows status
-gramdesk-follows check                 # roda sem pedir aprovação se a checagem diária estiver ligada
-gramdesk-follows list deixaram         # ou nao-seguidores, famosos; --json para máquina
+ln -s "$PWD/tools/multiprisma_follows.py" ~/.local/bin/multiprisma-follows
+multiprisma-follows status
+multiprisma-follows check                 # roda sem pedir aprovação se a checagem diária estiver ligada
+multiprisma-follows list deixaram         # ou nao-seguidores, famosos; --json para máquina
 ```
 
-Exemplo com timer do systemd (usuário): um `gramdesk-follows.service` com `ExecStart=%h/.local/bin/gramdesk-follows check` e um `.timer` com `OnCalendar=daily` e `Persistent=true`. A CLI nunca abre o app, nunca deixa de seguir ninguém e usa os mesmos códigos de saída da navegação (3 app fechado, 4 resfriamento, 5 teto, 6 ocupado, 7 recusado).
+Exemplo com timer do systemd (usuário): um `multiprisma-follows.service` com `ExecStart=%h/.local/bin/multiprisma-follows check` e um `.timer` com `OnCalendar=daily` e `Persistent=true`. A CLI nunca abre o app, nunca deixa de seguir ninguém e usa os mesmos códigos de saída da navegação (3 app fechado, 4 resfriamento, 5 teto, 6 ocupado, 7 recusado).
 
 | Regra | Padrão |
 |---|---|
@@ -70,14 +91,14 @@ Dados em `follows/<conta>/` no diretório de dados do app (`state.json`, `unfoll
 Coleta somente leitura de um perfil (bio, links, posts, legendas, hashtags, engajamento, comentários dos posts mais comentados, destaques e imagens), usando a conta aberta, no ritmo de uma pessoa navegando. Abre em `Ctrl+Shift+F`, no ícone de lupa do cabeçalho ou pela CLI:
 
 ```bash
-ln -s "$PWD/tools/gramdesk_research.py" ~/.local/bin/gramdesk-research
-gramdesk-research @perfil --posts 60            # coleta (aprovação na janela) + análise
-gramdesk-research --analyze ~/Downloads/Gramdesk/Pesquisas/perfil-AAAAMMDD-HHMMSS
-gramdesk-research --list
-gramdesk-research --status                      # resfriamento, cota e limites por conta
+ln -s "$PWD/tools/multiprisma_research.py" ~/.local/bin/multiprisma-research
+multiprisma-research @perfil --posts 60            # coleta (aprovação na janela) + análise
+multiprisma-research --analyze ~/Downloads/Multiprisma/Pesquisas/perfil-AAAAMMDD-HHMMSS
+multiprisma-research --list
+multiprisma-research --status                      # resfriamento, cota e limites por conta
 ```
 
-A CLI só funciona com o Gramdesk **já aberto e com a conta logada**: ela consulta o app pelo socket local e, se não estiver, sai com `Abra o Gramdesk e entre na conta antes de pesquisar.` (código 3) sem abrir nada. Outros códigos: 4 resfriamento ativo, 5 cota diária atingida, 6 pesquisa já em andamento.
+A CLI só funciona com o Multiprisma **já aberto e com a conta logada**: ela consulta o app pelo socket local e, se não estiver, sai com `Abra o Multiprisma e entre na conta antes de pesquisar.` (código 3) sem abrir nada. Outros códigos: 4 resfriamento ativo, 5 cota diária atingida, 6 pesquisa já em andamento.
 
 ### Política de ritmo (rate limiting)
 
@@ -96,9 +117,9 @@ Para nunca martelar o Instagram e proteger a conta, cada requisição da coleta 
 
 Se o Instagram responder com sinal de limite (HTTP 429, "Please wait a few minutes", "Tente novamente mais tarde", `feedback_required`), checkpoint/challenge ou pedido de login, a coleta **para na hora, sem novas tentativas**, salva o que já tinha e a conta entra em resfriamento: 30 min, 1 h, 2 h, 4 h... até 24 h a cada novo bloqueio, zerando após uma coleta bem-sucedida. Enquanto durar, app e CLI recusam nova coleta e mostram até que horas aguardar. Coletas interrompidas (bloqueio ou teto por hora) são retomadas do ponto em que pararam na próxima pesquisa do mesmo perfil.
 
-O estado fica em `ratelimit.json` e o registro das coletas em `research.log` (JSON por linha, sem cookies, tokens, URLs ou textos do site), ambos com permissão 600 no diretório de dados do app (`~/.var/app/io.github.alexonconceicao.Gramdesk/data/gramdesk/` no Flatpak).
+O estado fica em `ratelimit.json` e o registro das coletas em `research.log` (JSON por linha, sem cookies, tokens, URLs ou textos do site), ambos com permissão 600 no diretório de dados do app (`~/.var/app/io.github.alexonconceicao.Multiprisma/data/multiprisma/` no Flatpak).
 
-Saída em `~/Downloads/Gramdesk/Pesquisas/<perfil>-<data>/`:
+Saída em `~/Downloads/Multiprisma/Pesquisas/<perfil>-<data>/`:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -114,18 +135,18 @@ Segurança:
 - A linha de comando nunca abre o app nem inicia coleta sem a janela aberta e a conta logada.
 - A análise usa o Claude Code em `--restricted` (sem terminal, sem rede, arquivos só da pasta). Legendas e comentários são tratados como conteúdo não confiável.
 
-## Navegação passo a passo (gramdesk-browse)
+## Navegação passo a passo (multiprisma-browse)
 
 Para coletar aos poucos, como uma pessoa, sem as leituras em lote da pesquisa: o app abre o perfil na própria janela, você lê a grade, abre UM post, confere o conteúdo e baixa só aquele arquivo. Cada chamada faz uma ação e sai; não existe laço automático.
 
 ```bash
-ln -s "$PWD/tools/gramdesk_browse.py" ~/.local/bin/gramdesk-browse
-gramdesk-browse status                                   # app aberto, conta logada, cota, próxima ação
-gramdesk-browse open @perfil                             # abre o perfil na janela
-gramdesk-browse grid                                     # JSON com os posts já visíveis na grade
-gramdesk-browse grid --scroll                            # rola uma vez, devagar, e lista de novo
-gramdesk-browse inspect https://www.instagram.com/p/CODIGO/   # tipo, legenda, data, dimensões, mídia
-gramdesk-browse download https://www.instagram.com/p/CODIGO/ --index 2 [--out PASTA]
+ln -s "$PWD/tools/multiprisma_browse.py" ~/.local/bin/multiprisma-browse
+multiprisma-browse status                                   # app aberto, conta logada, cota, próxima ação
+multiprisma-browse open @perfil                             # abre o perfil na janela
+multiprisma-browse grid                                     # JSON com os posts já visíveis na grade
+multiprisma-browse grid --scroll                            # rola uma vez, devagar, e lista de novo
+multiprisma-browse inspect https://www.instagram.com/p/CODIGO/   # tipo, legenda, data, dimensões, mídia
+multiprisma-browse download https://www.instagram.com/p/CODIGO/ --index 2 [--out PASTA]
 ```
 
 | Regra | Padrão |
@@ -138,7 +159,7 @@ gramdesk-browse download https://www.instagram.com/p/CODIGO/ --index 2 [--out PA
 
 - `grid` só lê o DOM da página aberta (links `/p/` e `/reel/`, tipo, se está visível, fixado, texto alternativo); com `--scroll`, uma rolagem por chamada.
 - `inspect` abre o post (se ainda não estiver aberto) e lê do DOM: tipo (foto, vídeo, reel, carrossel), legenda, data, dimensões e a maior resolução disponível (`srcset` maior; em vídeo, `currentSrc`, que costuma ser um stream `blob:`).
-- `download` pega a URL direta da CDN nos dados que a página já recebeu (em reel/vídeo, o mp4 progressivo de maior resolução de `video_versions`; o stream `blob:` do player não é baixável) e baixa numa única requisição à CDN, com o User-Agent e os cookies de CDN do perfil da conta. Só se esses dados não tiverem a URL ele usa o mecanismo do botão de baixar (no máximo uma consulta à API, dentro da mesma ação). Sem URL baixável: "Vídeo sem URL baixável; tente o botão de baixar na janela do Gramdesk." Tempo máximo do download: 90 s. `inspect` mostra em `best` a maior mídia com URL direta. Salva UM arquivo em `~/Downloads/Gramdesk/<conta>/<perfil>/<perfil>_<código>[_NN].ext`, sem arquivos extras. Carrossel exige `--index N` (começa em 1). `--out` copia o arquivo também para outra pasta.
+- `download` pega a URL direta da CDN nos dados que a página já recebeu (em reel/vídeo, o mp4 progressivo de maior resolução de `video_versions`; o stream `blob:` do player não é baixável) e baixa numa única requisição à CDN, com o User-Agent e os cookies de CDN do perfil da conta. Só se esses dados não tiverem a URL ele usa o mecanismo do botão de baixar (no máximo uma consulta à API, dentro da mesma ação). Sem URL baixável: "Vídeo sem URL baixável; tente o botão de baixar na janela do Multiprisma." Tempo máximo do download: 90 s. `inspect` mostra em `best` a maior mídia com URL direta. Salva UM arquivo em `~/Downloads/Multiprisma/<conta>/<perfil>/<perfil>_<código>[_NN].ext`, sem arquivos extras. Carrossel exige `--index N` (começa em 1). `--out` copia o arquivo também para outra pasta.
 - Códigos de saída: 0 ok, 1 erro, 3 app fechado/bloqueado/sem login (nunca abre o app), 4 resfriamento ou bloqueio detectado, 5 cota ou teto, 6 outra ação ou pesquisa em andamento, 7 recusado na janela.
 - Os eventos vão para o mesmo `research.log` (`nav-acao`, `nav-pausa`, `bloqueio`...), sem cookies, tokens nem URLs.
 
@@ -146,33 +167,44 @@ gramdesk-browse download https://www.instagram.com/p/CODIGO/ --index 2 [--out PA
 
 ### Flatpak (recomendado)
 
-Baixe `gramdesk-<versão>.flatpak` na página de [Releases](https://github.com/alexonconceicao/gramdesk/releases) e instale:
+Baixe `multiprisma-<versão>.flatpak` na página de [Releases](https://github.com/alexonconceicao/multiprisma/releases) e instale:
 
 ```bash
-flatpak install --user gramdesk-0.9.1.flatpak
-flatpak run io.github.alexonconceicao.Gramdesk
+flatpak install --user multiprisma-0.9.1.flatpak
+flatpak run io.github.alexonconceicao.Multiprisma
 ```
 
-O runtime KDE 6.11 do Flathub é baixado automaticamente. O Flatpak é a forma recomendada porque o Qt WebEngine dele inclui os codecs H.264/AAC usados nos vídeos do Instagram, e o sandbox só dá acesso a `~/Downloads/Gramdesk`.
+O runtime KDE 6.11 do Flathub é baixado automaticamente. O Flatpak é a forma recomendada porque o Qt WebEngine dele inclui os codecs H.264/AAC usados nos vídeos do Instagram, e o sandbox só dá acesso a `~/Downloads/Multiprisma`.
+
+**Vindo do Gramdesk (Flatpak)?** O ID do app mudou, então o sandbox novo não enxerga os dados antigos. Para manter contas logadas, configurações e downloads, rode uma vez, com os dois apps fechados, antes de abrir o Multiprisma:
+
+```bash
+old=~/.var/app/io.github.alexonconceicao.Gramdesk new=~/.var/app/io.github.alexonconceicao.Multiprisma
+for d in config data cache; do mkdir -p "$new/$d" && [ -d "$old/$d/gramdesk" ] && mv "$old/$d/gramdesk" "$new/$d/multiprisma"; done
+[ -d ~/Downloads/Gramdesk ] && [ ! -e ~/Downloads/Multiprisma ] && mv ~/Downloads/Gramdesk ~/Downloads/Multiprisma
+flatpak uninstall --user io.github.alexonconceicao.Gramdesk
+```
+
+Fora do Flatpak (pip e Windows) a mudança de pasta é automática na primeira abertura.
 
 ### Windows
 
-Na página de [Releases](https://github.com/alexonconceicao/gramdesk/releases):
+Na página de [Releases](https://github.com/alexonconceicao/multiprisma/releases):
 
-- `Gramdesk-Setup-<versão>.exe`: instalador, só para o seu usuário (não pede administrador). Dados em `%APPDATA%\Gramdesk` e `%LOCALAPPDATA%\Gramdesk`.
-- `Gramdesk-<versão>-windows-portable.zip`: versão portátil. Descompacte e rode `Gramdesk.exe`; com o arquivo `portable.txt` presente, tudo fica na pasta `data` ao lado do executável (bom para pendrive).
+- `Multiprisma-Setup-<versão>.exe`: instalador, só para o seu usuário (não pede administrador). Dados em `%APPDATA%\Multiprisma` e `%LOCALAPPDATA%\Multiprisma`.
+- `Multiprisma-<versão>-windows-portable.zip`: versão portátil. Descompacte e rode `Multiprisma.exe`; com o arquivo `portable.txt` presente, tudo fica na pasta `data` ao lado do executável (bom para pendrive).
 - `SHA256SUMS-windows.txt`: hashes para conferir os arquivos.
 
-O executável não é assinado digitalmente, então o Windows SmartScreen pode avisar na primeira execução ("Mais informações" > "Executar assim mesmo"). Os pacotes do Windows são gerados a mão (PyInstaller com `packaging/gramdesk.spec` e Inno Setup com `packaging/windows/gramdesk.iss`), a partir deste código.
+O executável não é assinado digitalmente, então o Windows SmartScreen pode avisar na primeira execução ("Mais informações" > "Executar assim mesmo"). Os pacotes do Windows são gerados a mão (PyInstaller com `packaging/multiprisma.spec` e Inno Setup com `packaging/windows/multiprisma.iss`), a partir deste código.
 
 Limitação: o Qt WebEngine distribuído pelo PyPI (usado no build Windows) não traz os codecs H.264/AAC, então alguns vídeos do feed podem não tocar ou ficar sem som dentro do app. Downloads funcionam normalmente, e o player da galeria (Meus downloads) usa outro decodificador (QtMultimedia), que lê H.264.
 
 ### Do código (pip)
 
 ```bash
-git clone https://github.com/alexonconceicao/gramdesk && cd gramdesk
+git clone https://github.com/alexonconceicao/multiprisma && cd multiprisma
 python3 -m venv .venv && .venv/bin/pip install .
-.venv/bin/gramdesk
+.venv/bin/multiprisma
 ```
 
 Atenção: o PyQt6-WebEngine do PyPI vem **sem** H.264/AAC, então vídeos podem não tocar ou ficar sem som. Para uso diário, prefira o Flatpak.

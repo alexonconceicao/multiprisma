@@ -3,8 +3,8 @@
 import random
 import time
 
-from gramdesk import browse
-from gramdesk.ratelimit import Limits, RateState
+from multiprisma import browse
+from multiprisma.ratelimit import Limits, RateState
 
 NOW = time.mktime((2026, 10, 21, 14, 0, 0, 0, 0, -1))
 

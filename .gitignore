@@ -10,4 +10,4 @@ flatpak/repo/
 *.egg-info/
 .pytest_cache/
 packaging/windows/version.txt
-gramdesk/_build_info.json
+multiprisma/_build_info.json

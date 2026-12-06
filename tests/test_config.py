@@ -11,7 +11,7 @@ def cfgmod(tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "c"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "d"))
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "k"))
-    from gramdesk import config
+    from multiprisma import config
 
     return importlib.reload(config)
 
@@ -89,3 +89,21 @@ def test_tray_defaults_on_and_roundtrips(cfgmod):
     c.tray = False
     cfgmod.save(c)
     assert cfgmod.load().tray is False
+
+
+def test_migrates_legacy_gramdesk_dirs(tmp_path, monkeypatch):
+    import importlib
+
+    for var, d in (("XDG_CONFIG_HOME", "c"), ("XDG_DATA_HOME", "d"), ("XDG_CACHE_HOME", "k")):
+        monkeypatch.setenv(var, str(tmp_path / d))
+    (tmp_path / "c" / "gramdesk").mkdir(parents=True)
+    (tmp_path / "c" / "gramdesk" / "config.json").write_text("{}")
+    (tmp_path / "d" / "multiprisma").mkdir(parents=True)  # já migrado: não mexe
+    (tmp_path / "d" / "gramdesk").mkdir(parents=True)
+    from multiprisma import config
+
+    importlib.reload(config)
+    assert config.migrate_legacy(config.legacy_pairs())
+    assert (tmp_path / "c" / "multiprisma" / "config.json").exists()
+    assert not (tmp_path / "c" / "gramdesk").exists()
+    assert (tmp_path / "d" / "gramdesk").exists()
